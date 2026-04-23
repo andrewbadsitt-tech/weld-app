@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weld Quick Pick</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font-family:Arial;padding:20px;font-size:20px;">
+
+<h2>Weld Quick Pick</h2>
+
+<select id="process">
+  <option>MIG</option>
+  <option>TIG</option>
+  <option>Stick</option>
+</select><br><br>
+
+<select id="material">
+  <option>Steel</option>
+  <option>Stainless</option>
+  <option>Aluminum</option>
+</select><br><br>
+
+<select id="thickness">
+  <option>Thin</option>
+  <option>Medium</option>
+  <option>Thick</option>
+</select><br><br>
+
+<select id="condition">
+  <option>Clean</option>
+  <option>Dirty</option>
+  <option>Outdoor</option>
+</select><br><br>
+
+<button onclick="getResult()" style="font-size:22px;">GET ANSWER</button>
+
+<h3 id="result"></h3>
+
+<script>
+function getResult() {
+  let p = process.value;
+  let m = material.value;
+  let c = condition.value;
+
+  let r = "";
+
+  if (p === "MIG" && m === "Steel") {
+    if (c === "Dirty") r = "ER70S-6 | .035 | 75/25";
+    else if (c === "Outdoor") r = "Flux Core E71T-11";
+    else r = "ER70S-3 | .030";
+  }
+
+  if (m === "Stainless") r = "308L (309 if mixed)";
+  if (m === "Aluminum") r = "4043 or 5356";
+
+  if (p === "Stick") {
+    if (c === "Dirty" || c === "Outdoor") r = "6010 / 6011";
+    else r = "7018";
+  }
+
+  result.innerText = r;
+}
+</script>
+
+</body>
+</html>
